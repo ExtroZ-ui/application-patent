@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Дорожная карта{% endblock %}
+{% block body %}
+<h1>Дорожная карта</h1>
+{% for message in get_flashed_messages(category_filter=['success']) %}
+  <p class="lead" role="status"><span class="badge">✓ {{ message }}</span></p>
+{% else %}
+  <p class="lead">Оформление патента на работу</p>
+{% endfor %}
+<div class="layout">
+  <section class="steps" aria-label="Этапы оформления">
+    {% if unavailable %}
+      <div class="panel message">
+        <h2>Не удалось загрузить рекомендации</h2>
+        <p>Ответы сохранены в текущем сеансе. Попробуйте обновить страницу.</p>
+        <a href="/roadmap">Повторить запрос</a>
+      </div>
+    {% elif not roadmap %}
+      <div class="panel message">
+        <h2>Для указанного вами гражданства или статуса эта дорожная карта не предусмотрена.</h2>
+      </div>
+    {% else %}
+      {% for item in roadmap.items %}
+      <article class="panel" style="--step: {{ loop.index0 }}">
+        <span class="number">{{ loop.index }}</span>
+        <h2>{{ item.title }}</h2>
+        <div class="deadline">
+          <strong>{{ item.deadline }}</strong>
+          {% if item.days_left is not none %}
+            {% set days = item.days_left %}
+            <span class="badge {{ 'late' if days <= 0 else '' }}">
+              {% if days < 0 %}Срок истёк
+              {% elif days == 0 %}Последний день
+              {% elif days == 1 %}Завтра
+              {% else %}Осталось {{ days }} дн.{% endif %}
+            </span>
+          {% endif %}
+        </div>
+        <p>{{ item.recommendation }}</p>
+        {% if item.documents %}
+        <details>
+          <summary>Что взять с собой <span>{{ item.documents | length }}</span></summary>
+          <ul>{% for document in item.documents %}<li>{{ document }}</li>{% endfor %}</ul>
+        </details>
+        {% endif %}
+      </article>
+      {% endfor %}
+    {% endif %}
+  </section>
+  <aside class="panel">
+    {% include 'journey.html' %}
+    <div class="aside-body">
+      <h2>Ваша анкета</h2>
+      <dl>
+        <dt>Гражданство</dt><dd>{{ g.questionnaire.country }}</dd>
+        <dt>Дата въезда в РФ</dt><dd>{{ g.questionnaire.arrival.strftime('%d.%m.%Y') }}</dd>
+      </dl>
+      <a class="edit" href="/">← Изменить анкету</a>
+    </div>
+  </aside>
+</div>
+{% endblock %}

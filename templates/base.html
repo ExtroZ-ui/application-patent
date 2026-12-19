@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Патент на работу</title>
+  <script>
+    const root = document.documentElement;
+    root.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try {
+      root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme;
+    } catch { /* на этой странице. */ }
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='form.js') }}"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/">
+        <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="#ed633a" d="M1 16 39 2 28 37 17 26 10 32 11 22Z"/>
+          <path fill="#fff" d="M10 22 34 7 15 25 10 32Z"/>
+        </svg>
+        Патент на работу
+      </a>
+      <nav aria-label="Разделы">
+        <a href="/" {% if request.endpoint == 'questionnaire' %}aria-current="page"{% endif %}>Анкета</a>
+        {% if g.questionnaire %}
+          <a href="/roadmap" {% if request.endpoint == 'roadmap' %}aria-current="page"{% endif %}>Дорожная карта</a>
+        {% else %}
+          <span title="Сначала заполните анкету">Дорожная карта</span>
+        {% endif %}
+      </nav>
+      <button type="button" class="theme" aria-label="Тёмная тема" title="Переключить тему">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">{% block body %}{% endblock %}</main>
+</body>
+</html>

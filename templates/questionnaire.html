@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Анкета{% endblock %}
+{% block body %}
+<h1>Оформление патента</h1>
+<p class="lead">Заполните анкету, чтобы узнать сроки и подготовить документы.</p>
+<div class="layout">
+  <form method="post" class="panel">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <div class="form-head">
+      <h2>Ваша анкета</h2>
+      <div class="progress" hidden>
+        <span id="counter"></span>
+        <progress aria-label="Заполнение анкеты"></progress>
+      </div>
+    </div>
+    {% if errors %}<p role="alert">Проверьте выделенные поля</p>{% endif %}
+    <div class="fields">
+      <label>Гражданство
+        <select name="country" required>
+          <option value="">Выберите страну</option>
+          {% for country in countries %}
+          <option {% if values.country == country %}selected{% endif %}>{{ country }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.country %}<small>{{ errors.country }}</small>{% endif %}
+      </label>
+      <label>Дата въезда в РФ
+        <input type="date" name="arrival" required min="0001-01-01" max="{{ today }}" value="{{ values.arrival }}">
+        {% if errors.arrival %}<small>{{ errors.arrival }}</small>{% endif %}
+      </label>
+    </div>
+    {% for key, question in questions.items() %}
+    <div class="question" role="group" aria-labelledby="{{ key }}">
+      <div id="{{ key }}">{{ question }}{% if errors[key] %}<small>{{ errors[key] }}</small>{% endif %}</div>
+      <div class="choice">
+        {% for value, name in [('yes','Да'), ('no','Нет')] %}
+        <label><input type="radio" name="{{ key }}" value="{{ value }}" required
+          {% if values[key] == value %}checked{% endif %}><span>{{ name }}</span></label>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <p id="missing" class="missing" aria-live="polite"></p>
+    <button type="submit" disabled aria-describedby="missing">Получить дорожную карту</button>
+  </form>
+  <aside class="panel landscape" aria-hidden="true">
+    {% include 'journey.html' %}
+  </aside>
+</div>
+{% endblock %}

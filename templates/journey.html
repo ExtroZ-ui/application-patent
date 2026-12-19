@@ -1,0 +1,56 @@
+{% set tall = request.endpoint == 'questionnaire' %}
+<svg class="journey" viewBox="{{ '0 0 360 600' if tall else '0 202 360 204' }}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--zenith)"/>
+      <stop offset=".58" stop-color="var(--horizon)"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#ffb483"/><stop offset="1" stop-color="#ff6934"/>
+    </linearGradient>
+    <path id="pine" d="M0 0 -7 28 -4 27 -12 47 -8 46 -16 69 -2 69 -2 77 2 77 2 69 16 69 8 46 12 47 4 27 7 28Z"/>
+    <path id="cloud" d="M0 0Q5-14 25-11C29-39 73-40 78-14Q95-18 101-6Q121-7 124 0Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H360V600H0Z"/>
+  <g class="stars" fill="#fff4cc">
+    <circle cx="64" cy="68" r="1.6"/><circle cx="145" cy="118" r="2"/><circle cx="250" cy="52" r="1.5"/>
+    <circle cx="295" cy="181" r="1.7"/><circle cx="101" cy="189" r="1.5"/><circle cx="207" cy="235" r="1.2"/>
+    <path d="M185 66l2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm-147 73 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  </g>
+  <circle cx="104" cy="303" r="75" fill="var(--orb)" opacity=".16"/>
+  <circle cx="104" cy="303" r="57" fill="var(--orb)"/>
+  <g class="clouds" fill="var(--cloud)">
+    <use href="#cloud" x="-35" y="106"/>
+    <use href="#cloud" x="262" y="259"/>
+    <use href="#cloud" transform="translate(-28 280) scale(.8)"/>
+  </g>
+  <path fill="var(--far)" d="M0 340Q48 287 123 310T250 301L360 269V600H0Z"/>
+  <path fill="var(--ridge)" d="M0 360C82 297 136 360 205 317S317 269 360 288V600H0Z"/>
+  <path fill="var(--hill)" d="M0 325C87 306 129 383 225 343Q319 300 360 327V600H0Z"/>
+  <path fill="var(--valley)" d="M0 395C102 359 135 409 244 363Q324 338 360 360V600H0Z"/>
+  <path fill="var(--river)" d="M181 343C113 372 281 356 229 388S61 426 157 470L331 600H78C57 547 240 527 122 473S183 408 213 385S102 371 181 343Z"/>
+  <g fill="var(--forest)">
+    <use href="#pine" transform="translate(309 305) scale(.77)"/>
+    <use href="#pine" transform="translate(330 288) scale(1.05)"/>
+    <use href="#pine" transform="translate(285 324) scale(.6)"/>
+    <use href="#pine" transform="translate(50 346) scale(.9)"/>
+    <use href="#pine" transform="translate(26 321) scale(1.35)"/>
+    <path d="M0 388Q118 413 120 498L0 562ZM360 350Q279 389 254 450L360 490Z"/>
+  </g>
+  <g fill="var(--front)">
+    <path d="M0 436Q94 456 178 600H0ZM360 395Q268 437 213 528L336 600H360Z"/>
+    <use href="#pine" transform="translate(324 345) scale(1.65)"/>
+    <use href="#pine" transform="translate(293 395) scale(1.2)"/>
+    <use href="#pine" transform="translate(64 384) scale(1.6)"/>
+    <use href="#pine" transform="translate(98 432) scale(1.25)"/>
+  </g>
+  <g transform="{{ 'translate(0 100)' if tall else 'translate(0 208) scale(1 .8)' }}">
+    <path class="trail" d="M-5 112C54 127 163 19 180 72S113 101 153 72Q176 54 217 50" stroke="var(--trail)" stroke-width="1.7" stroke-dasharray="5 6" fill="none"/>
+    <g class="plane">
+      <path fill="#fa602e" d="M194 40 310 10 227 55Z"/>
+      <path fill="#ad3823" d="M227 55 310 10 224 84Z"/>
+      <path fill="#f9996a" d="M224 84 237 62 310 10Z"/>
+      <path fill="url(#paper)" d="M237 62 310 10 274 90Z"/>
+    </g>
+  </g>
+</svg>
